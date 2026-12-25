@@ -1,0 +1,80 @@
+plugins {
+	id 'multiloader-loader'
+	id 'net.neoforged.moddev'
+}
+
+sourceSets {
+	// In-world tests, loaded as their own mod so they never end up in the published jar.
+	gametest {
+		compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+		runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+	}
+}
+
+neoForge {
+	version = neoforge_version
+	// Automatically enable neoforge AccessTransformers if the file exists
+	def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
+	if (at.exists()) {
+		accessTransformers.from(at.absolutePath)
+	}
+	parchment {
+		minecraftVersion = parchment_minecraft
+		mappingsVersion = parchment_version
+	}
+	runs {
+		configureEach {
+			systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
+			ideName = "NeoForge ${it.name.capitalize()} (${project.path})" // Unify the run config names with fabric
+		}
+		client {
+			client()
+		}
+		data {
+			data()
+		}
+		server {
+			server()
+		}
+		gametest {
+			type = 'gameTestServer'
+			gameDirectory = project.file('build/gametest')
+			systemProperty('appeng.tests', 'true')
+			systemProperty('neoforge.enabledGameTestNamespaces', 'ae2')
+			sourceSet = sourceSets.gametest
+		}
+	}
+	mods {
+		"${mod_id}" {
+			sourceSet sourceSets.main
+		}
+		"${mod_id}_gametest" {
+			sourceSet sourceSets.gametest
+		}
+	}
+	unitTest {
+		enable()
+		testedMod = mods."${mod_id}"
+	}
+}
+
+dependencies {
+	implementation "org.appliedenergistics:appliedenergistics2:${ae2_version}"
+	runtimeOnly "org.appliedenergistics:guideme:${guideme_version}"
+
+	// Bundled in the jar. Not a mod, so dev runs need it on their classpath explicitly.
+	jarJar(implementation("com.google.re2j:re2j:${re2j_version}"))
+	additionalRuntimeClasspath "com.google.re2j:re2j:${re2j_version}"
+
+	testImplementation "net.neoforged:testframework:${neoforge_version}"
+	testImplementation platform("org.junit:junit-bom:${junit_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testImplementation "org.assertj:assertj-core:${assertj_version}"
+}
+
+test {
+	useJUnitPlatform()
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }

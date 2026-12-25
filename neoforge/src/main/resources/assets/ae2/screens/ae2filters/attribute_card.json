@@ -1,0 +1,40 @@
+{
+  "includes": [
+    "../common/common.json",
+    "../common/player_inventory.json"
+  ],
+  "generatedBackground": {
+    "width": 195,
+    "height": 230
+  },
+  "slots": {
+    "CONFIG": {
+      "left": 8,
+      "top": 20
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "item.ae2filters.attribute_card"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "widgets": {
+    "scrollbar": {
+      "left": 174,
+      "top": 42,
+      "height": 84
+    },
+    "pattern": {
+      "left": 30,
+      "top": 22,
+      "width": 128,
+      "height": 12
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.lucasmellof.ae2filters.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"BasicCellInventoryMixin",
+		"ExportBusPartMixin",
+		"FilterFactoryMixin",
+		"IOBusPartMixin",
+		"MEInventoryHandlerMixin",
+		"ViewCellItemMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
