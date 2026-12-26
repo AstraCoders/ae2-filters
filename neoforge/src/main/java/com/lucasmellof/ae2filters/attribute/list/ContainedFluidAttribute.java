@@ -15,7 +15,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 25/12/2026
@@ -33,14 +34,14 @@ public record ContainedFluidAttribute(Fluid fluid) implements FilterAttribute {
         if (!(key instanceof AEItemKey item)) {
             return Stream.empty();
         }
-        var handler = item.toStack().getCapability(Capabilities.FluidHandler.ITEM);
+        var handler = ItemAccess.forStack(item.toStack()).getCapability(Capabilities.Fluid.ITEM);
         if (handler == null) {
             return Stream.empty();
         }
-        return Stream.iterate(0, tank -> tank < handler.getTanks(), tank -> tank + 1)
-                .map(handler::getFluidInTank)
+        return Stream.iterate(0, tank -> tank < handler.size(), tank -> tank + 1)
+                .map(handler::getResource)
                 .filter(stack -> !stack.isEmpty())
-                .map(FluidStack::getFluid);
+                .map(FluidResource::getFluid);
     }
 
     @Override

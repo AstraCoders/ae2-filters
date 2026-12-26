@@ -52,11 +52,11 @@ public enum ShulkerFillAttribute implements FilterAttribute, StringRepresentable
 
     private static ShulkerFillAttribute fillOf(AEItemKey item) {
         var contents = item.getReadOnlyStack().getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
-        var usedSlots = contents.nonEmptyStream().count();
+        var usedSlots = contents.nonEmptyItemCopyStream().count();
         if (usedSlots == 0) {
             return EMPTY;
         }
-        var fullSlots = contents.nonEmptyStream()
+        var fullSlots = contents.nonEmptyItemCopyStream()
                 .filter(stack -> stack.getCount() >= stack.getMaxStackSize())
                 .count();
         return fullSlots >= ShulkerBoxBlockEntity.CONTAINER_SIZE ? FULL : PARTIAL;

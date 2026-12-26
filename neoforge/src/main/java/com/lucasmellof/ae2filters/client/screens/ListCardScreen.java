@@ -7,7 +7,7 @@ import com.lucasmellof.ae2filters.client.widgets.SlotBackgrounds;
 import com.lucasmellof.ae2filters.client.widgets.ToolbarButton;
 import com.lucasmellof.ae2filters.menu.ListCardMenu;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -37,7 +37,7 @@ public class ListCardScreen extends AEBaseScreen<ListCardMenu> {
     }
 
     @Override
-    public void drawBG(GuiGraphics graphics, int offsetX, int offsetY, int mouseX, int mouseY, float partialTicks) {
+    public void drawBG(GuiGraphicsExtractor graphics, int offsetX, int offsetY, int mouseX, int mouseY, float partialTicks) {
         super.drawBG(graphics, offsetX, offsetY, mouseX, mouseY, partialTicks);
         SlotBackgrounds.draw(graphics, this);
     }

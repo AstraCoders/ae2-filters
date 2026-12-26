@@ -9,7 +9,7 @@ import com.mojang.serialization.MapCodec;
 import com.lucasmellof.ae2filters.Constants;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 
 import appeng.api.stacks.AEKey;
@@ -37,7 +37,7 @@ public record ColorAttribute(DyeColor color) implements FilterAttribute {
     }
 
     private boolean isTagged(AEKey key, String prefix) {
-        return new TagAttribute(ResourceLocation.fromNamespaceAndPath("c", prefix + color.getName())).matches(key);
+        return new TagAttribute(Identifier.fromNamespaceAndPath("c", prefix + color.getName())).matches(key);
     }
 
     @Override

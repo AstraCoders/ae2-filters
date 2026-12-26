@@ -20,10 +20,6 @@ neoForge {
 	if (at.exists()) {
 		accessTransformers.from(at.absolutePath)
 	}
-	parchment {
-		minecraftVersion = parchment_minecraft
-		mappingsVersion = parchment_version
-	}
 	runs {
 		configureEach {
 			systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
@@ -33,7 +29,7 @@ neoForge {
 			client()
 		}
 		data {
-			data()
+			clientData()
 		}
 		server {
 			server()
@@ -64,9 +60,7 @@ dependencies {
 	implementation "org.appliedenergistics:appliedenergistics2:${ae2_version}"
 	runtimeOnly "org.appliedenergistics:guideme:${guideme_version}"
 
-	// Bundled in the jar. Not a mod, so dev runs need it on their classpath explicitly.
 	jarJar(implementation("com.google.re2j:re2j:${re2j_version}"))
-	additionalRuntimeClasspath "com.google.re2j:re2j:${re2j_version}"
 
 	testImplementation "net.neoforged:testframework:${neoforge_version}"
 	testImplementation platform("org.junit:junit-bom:${junit_version}")

@@ -12,7 +12,8 @@ import com.lucasmellof.ae2filters.filter.GameData;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 import appeng.api.stacks.AEItemKey;
@@ -21,22 +22,22 @@ import appeng.api.stacks.AEKey;
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 25/12/2026
  */
-public record EnchantmentAttribute(ResourceLocation enchantment) implements FilterAttribute {
+public record EnchantmentAttribute(Identifier enchantment) implements FilterAttribute {
 
-    public static final MapCodec<EnchantmentAttribute> MAP_CODEC = ResourceLocation.CODEC.fieldOf("value")
+    public static final MapCodec<EnchantmentAttribute> MAP_CODEC = Identifier.CODEC.fieldOf("value")
             .xmap(EnchantmentAttribute::new, EnchantmentAttribute::enchantment);
 
     public static Stream<EnchantmentAttribute> of(AEKey key) {
         return enchantmentsOn(key).map(EnchantmentAttribute::new);
     }
 
-    private static Stream<ResourceLocation> enchantmentsOn(AEKey key) {
+    private static Stream<Identifier> enchantmentsOn(AEKey key) {
         if (!(key instanceof AEItemKey item)) {
             return Stream.empty();
         }
         return EnchantmentHelper.getEnchantmentsForCrafting(item.getReadOnlyStack()).keySet().stream()
                 .flatMap(holder -> holder.unwrapKey().stream())
-                .map(ResourceKey::location);
+                .map(ResourceKey::identifier);
     }
 
     @Override
@@ -52,8 +53,8 @@ public record EnchantmentAttribute(ResourceLocation enchantment) implements Filt
     @Override
     public Component describe() {
         var name = GameData.current()
-                .flatMap(data -> data.registries().registryOrThrow(Registries.ENCHANTMENT).getOptional(enchantment))
-                .<Component>map(value -> value.description())
+                .flatMap(data -> data.registries().lookupOrThrow(Registries.ENCHANTMENT).getOptional(enchantment))
+                .map(Enchantment::description)
                 .orElseGet(() -> Component.literal(enchantment.toString()));
         return Constants.text("attribute.enchantment", name);
     }

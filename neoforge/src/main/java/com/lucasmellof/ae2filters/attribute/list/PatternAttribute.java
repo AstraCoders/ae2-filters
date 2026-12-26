@@ -16,7 +16,7 @@ import com.mojang.serialization.MapCodec;
 import com.lucasmellof.ae2filters.Constants;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import appeng.api.stacks.AEKey;
 
@@ -133,7 +133,7 @@ public final class PatternAttribute implements FilterAttribute {
     public boolean matches(AEKey key) {
         Stream<String> candidates = switch (target) {
             case ID -> Stream.of(key.getId().toString());
-            case TAG -> TagAttribute.tagsOf(key).map(ResourceLocation::toString);
+            case TAG -> TagAttribute.tagsOf(key).map(Identifier::toString);
             case MOD -> Stream.of(key.getModId());
         };
         return candidates.anyMatch(test);

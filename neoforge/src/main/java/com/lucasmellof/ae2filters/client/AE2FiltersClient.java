@@ -10,18 +10,18 @@ import com.lucasmellof.ae2filters.menu.ListCardMenu;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-import appeng.init.client.InitScreens;
+import appeng.client.InitScreens;
 
 @Mod(value = Constants.MOD_ID, dist = Dist.CLIENT)
 public final class AE2FiltersClient {
 
     public AE2FiltersClient(IEventBus modBus) {
         modBus.addListener(AE2FiltersClient::registerScreens);
-        NeoForge.EVENT_BUS.addListener((RecipesUpdatedEvent event) -> GameData.invalidate());
+        NeoForge.EVENT_BUS.addListener((RecipesReceivedEvent event) -> GameData.invalidate());
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {

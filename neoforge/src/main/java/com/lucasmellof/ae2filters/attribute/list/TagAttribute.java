@@ -11,7 +11,7 @@ import com.lucasmellof.ae2filters.Constants;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 
 import appeng.api.stacks.AEFluidKey;
@@ -21,16 +21,16 @@ import appeng.api.stacks.AEKey;
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 25/12/2026
  */
-public record TagAttribute(ResourceLocation tag) implements FilterAttribute {
+public record TagAttribute(Identifier tag) implements FilterAttribute {
 
-    public static final MapCodec<TagAttribute> MAP_CODEC = ResourceLocation.CODEC.fieldOf("value")
+    public static final MapCodec<TagAttribute> MAP_CODEC = Identifier.CODEC.fieldOf("value")
             .xmap(TagAttribute::new, TagAttribute::tag);
 
     public static Stream<TagAttribute> of(AEKey key) {
-        return tagsOf(key).sorted(Comparator.comparing(ResourceLocation::toString)).map(TagAttribute::new);
+        return tagsOf(key).sorted(Comparator.comparing(Identifier::toString)).map(TagAttribute::new);
     }
 
-    static Stream<ResourceLocation> tagsOf(AEKey key) {
+    static Stream<Identifier> tagsOf(AEKey key) {
         return switch (key) {
             case AEItemKey item -> item.getItem().builtInRegistryHolder().tags().map(TagKey::location);
             case AEFluidKey fluid -> fluid.getFluid().builtInRegistryHolder().tags().map(TagKey::location);

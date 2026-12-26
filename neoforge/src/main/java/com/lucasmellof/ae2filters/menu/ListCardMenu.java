@@ -9,6 +9,7 @@ import net.minecraft.world.inventory.MenuType;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.SlotSemantics;
 import appeng.menu.guisync.GuiSync;
+import appeng.menu.guisync.ClientActionKey;
 import appeng.menu.implementations.MenuTypeBuilder;
 import appeng.menu.slot.FakeSlot;
 import appeng.util.ConfigInventory;
@@ -22,9 +23,9 @@ public class ListCardMenu extends AEBaseMenu {
             .create(ListCardMenu::new, FilterCardHost.class)
             .buildUnregistered(Constants.id("list_card"));
 
-    private static final String TOGGLE_DENY = "toggleDeny";
-    private static final String TOGGLE_MATCH_COMPONENTS = "toggleMatchComponents";
-    private static final String CLEAR = "clear";
+    private static final ClientActionKey<Void> TOGGLE_DENY = new ClientActionKey<>("toggleDeny");
+    private static final ClientActionKey<Void> TOGGLE_MATCH_COMPONENTS = new ClientActionKey<>("toggleMatchComponents");
+    private static final ClientActionKey<Void> CLEAR = new ClientActionKey<>("clear");
 
     private final FilterCardHost host;
     private final ConfigInventory entries;

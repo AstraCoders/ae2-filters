@@ -7,10 +7,11 @@ import com.lucasmellof.ae2filters.Constants;
 
 import org.jetbrains.annotations.Nullable;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
-import appeng.client.gui.Icon;
+import appeng.util.Icon;
+import appeng.client.gui.style.Blitter;
 import appeng.client.gui.widgets.IconButton;
 
 /**
@@ -29,12 +30,12 @@ public class ToolbarButton extends IconButton {
     }
 
     @Override
-    public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
-        super.renderWidget(graphics, mouseX, mouseY, partial);
+    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
+        super.extractContents(graphics, mouseX, mouseY, partial);
 
         var texture = Constants.id("textures/gui/" + state.get().icon() + ".png");
         var y = getY() + (isHovered() ? 2 : 1);
-        graphics.blit(texture, getX(), y, 3, 0, 0, 16, 16, 16, 16);
+        Blitter.texture(texture, 16, 16).dest(getX(), y, 16, 16).blit(graphics);
     }
 
     @Nullable

@@ -8,6 +8,7 @@ import com.lucasmellof.ae2filters.attribute.AttributeRule;
 import com.lucasmellof.ae2filters.attribute.AttributeType;
 import com.lucasmellof.ae2filters.attribute.FilterAttribute;
 import com.lucasmellof.ae2filters.attribute.list.PatternAttribute;
+import com.lucasmellof.ae2filters.attribute.list.RecipeInputAttribute;
 import com.lucasmellof.ae2filters.client.widgets.SlotBackgrounds;
 import com.lucasmellof.ae2filters.client.widgets.ToolbarButton;
 import com.lucasmellof.ae2filters.item.AttributeFilterConfig;
@@ -16,7 +17,9 @@ import com.lucasmellof.ae2filters.menu.AttributeCardMenu;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -122,11 +125,19 @@ public class AttributeCardScreen extends AEBaseScreen<AttributeCardMenu> {
                 result.add(new Row(new AttributeRule(attribute, false), -1));
             }
         }
+        if (menu.getSample() != null) {
+            for (var type : menu.recipeSuggestions.types()) {
+                var attribute = new RecipeInputAttribute(type);
+                if (config.rules().stream().noneMatch(rule -> rule.attribute().equals(attribute))) {
+                    result.add(new Row(new AttributeRule(attribute, false), -1));
+                }
+            }
+        }
         return result;
     }
 
     @Override
-    public void drawBG(GuiGraphics graphics, int offsetX, int offsetY, int mouseX, int mouseY, float partialTicks) {
+    public void drawBG(GuiGraphicsExtractor graphics, int offsetX, int offsetY, int mouseX, int mouseY, float partialTicks) {
         super.drawBG(graphics, offsetX, offsetY, mouseX, mouseY, partialTicks);
         SlotBackgrounds.draw(graphics, this);
 
@@ -137,7 +148,7 @@ public class AttributeCardScreen extends AEBaseScreen<AttributeCardMenu> {
                 LIST_COLOR);
 
         if (rows.isEmpty()) {
-            graphics.drawWordWrap(font, Constants.text("attribute.empty"), left + 6, top + 6, LIST_WIDTH - 12,
+            graphics.textWithWordWrap(font, Constants.text("attribute.empty"), left + 6, top + 6, LIST_WIDTH - 12,
                     SUGGESTION_COLOR);
         }
 
@@ -148,7 +159,7 @@ public class AttributeCardScreen extends AEBaseScreen<AttributeCardMenu> {
             if (row == hovered) {
                 graphics.fill(left, y, left + LIST_WIDTH, y + ROW_HEIGHT, HOVER_COLOR);
             }
-            graphics.drawString(font, fit(label(row)), left + 3, y + 2, color(row), false);
+            graphics.text(font, fit(label(row)), left + 3, y + 2, color(row), false);
         }
     }
 
@@ -180,23 +191,23 @@ public class AttributeCardScreen extends AEBaseScreen<AttributeCardMenu> {
     }
 
     @Override
-    protected void renderTooltip(GuiGraphics graphics, int x, int y) {
+    protected void extractTooltip(GuiGraphicsExtractor graphics, int x, int y) {
         var row = rowAt(x, y);
         if (row != null) {
             drawTooltip(graphics, x, y, List.of(row.rule().describe(),
                     Constants.text(row.isSuggestion() ? "attribute.suggestion.hint" : "attribute.rule.hint")));
         } else {
-            super.renderTooltip(graphics, x, y);
+            super.extractTooltip(graphics, x, y);
         }
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (pattern.isFocused() && (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER)) {
+    public boolean keyPressed(KeyEvent event) {
+        if (pattern.isFocused() && (event.key() == GLFW.GLFW_KEY_ENTER || event.key() == GLFW.GLFW_KEY_KP_ENTER)) {
             PatternAttribute.parse(pattern.getValue()).ifPresent(this::addPattern);
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     private void addPattern(PatternAttribute attribute) {
@@ -212,10 +223,11 @@ public class AttributeCardScreen extends AEBaseScreen<AttributeCardMenu> {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        var row = rowAt(mouseX, mouseY);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        var button = event.button();
+        var row = rowAt(event.x(), event.y());
         if (row == null || button != GLFW.GLFW_MOUSE_BUTTON_LEFT && button != GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
-            return super.mouseClicked(mouseX, mouseY, button);
+            return super.mouseClicked(event, doubleClick);
         }
 
         var secondary = button == GLFW.GLFW_MOUSE_BUTTON_RIGHT;
