@@ -1,0 +1,19 @@
+tasks.register('genChangelog') {
+	group = 'publishing'
+	description = 'Generate CHANGELOG.md from Git commit subjects.'
+
+	def repository = rootDir
+	def changelog = rootProject.layout.projectDirectory.file('CHANGELOG.md').asFile
+	doLast {
+		def commit = System.getenv('GIT_COMMIT') ?: 'HEAD'
+		def previousCommit = System.getenv('GIT_PREVIOUS_COMMIT')
+		def revisions = previousCommit ? ["${previousCommit}..${commit}".toString()] : ['-1', commit]
+		def command = ['git', 'log', '--pretty=tformat:- %s'] + revisions + ['--']
+		def process = new ProcessBuilder(command).directory(repository).redirectErrorStream(true).start()
+		def output = process.inputStream.getText('UTF-8').trim()
+		if (process.waitFor() != 0) {
+			throw new GradleException("Could not generate changelog: ${output}")
+		}
+		changelog.setText("## Changelog\n\n${output}\n", 'UTF-8')
+	}
+}

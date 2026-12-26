@@ -1,6 +1,8 @@
 plugins {
 	id 'multiloader-loader'
 	id 'net.neoforged.moddev'
+	id 'net.darkhax.curseforgegradle' version '1.1.28'
+	id 'com.modrinth.minotaur' version '2.10.0'
 }
 
 sourceSets {
@@ -78,3 +80,47 @@ test {
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+def secrets = new Properties()
+def secretsFile = rootProject.file('secrets.properties')
+if (secretsFile.isFile()) {
+	secretsFile.withInputStream { secrets.load(it) }
+}
+
+def changelogFile = rootProject.layout.projectDirectory.file('CHANGELOG.md')
+def releaseChangelog = providers.fileContents(changelogFile).asText
+def generateChangelog = rootProject.tasks.named('genChangelog')
+
+tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
+	dependsOn(tasks.jar, generateChangelog)
+	apiToken = secrets.getProperty('curseforge_key') ?: System.getenv('CURSEFORGE_KEY_SECRET')
+	def mainFile = upload(curseforge_project_id, jar)
+	mainFile.releaseType = 'release'
+	mainFile.changelogType = 'markdown'
+	mainFile.changelog = changelogFile.asFile
+	mainFile.addJavaVersion("Java ${java_version}")
+	mainFile.addGameVersion(minecraft_version)
+	mainFile.addModLoader('NeoForge')
+	mainFile.addEnvironment('Client', 'Server')
+	mainFile.addRequirement('applied-energistics-2')
+}
+
+modrinth {
+	token = secrets.getProperty('modrinth_key') ?: System.getenv('MODRINTH_KEY_SECRET')
+	projectId = providers.gradleProperty('modrinth_project_id').orElse('')
+	versionNumber = "${minecraft_version}-${project.version}"
+	versionName = "${project.version} for NeoForge ${minecraft_version}"
+	versionType = 'release'
+	environment = 'client_and_server'
+	uploadFile = jar
+	gameVersions = [minecraft_version]
+	changelog = releaseChangelog
+	loaders = ['neoforge']
+	dependencies {
+		required.project 'ae2'
+	}
+}
+
+tasks.named('modrinth') {
+	dependsOn(tasks.jar, generateChangelog)
+}
