@@ -5,8 +5,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.world.level.block.entity.FuelValues;
-import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.neoforged.fml.util.thread.EffectiveSide;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -14,7 +12,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 /**
  * Reloadable game data for the current logical side. AE2 asks filters about keys without passing a level along.
  */
-public record GameData(RecipeManager recipes, RegistryAccess registries, FuelValues fuelValues) {
+public record GameData(RecipeManager recipes, RegistryAccess registries) {
 
     private static final AtomicInteger GENERATION = new AtomicInteger();
 
@@ -23,8 +21,7 @@ public record GameData(RecipeManager recipes, RegistryAccess registries, FuelVal
             return Client.current();
         }
         return Optional.ofNullable(ServerLifecycleHooks.getCurrentServer())
-                .map(server -> new GameData(server.getRecipeManager(), server.registryAccess(),
-                        server.fuelValues()));
+                .map(server -> new GameData(server.getRecipeManager(), server.registryAccess()));
     }
 
     /** Changes whenever tags or recipes do, so cached verdicts know when they are stale. */
@@ -40,7 +37,7 @@ public record GameData(RecipeManager recipes, RegistryAccess registries, FuelVal
     private static final class Client {
         static Optional<GameData> current() {
             return Optional.ofNullable(Minecraft.getInstance().level)
-                    .map(level -> new GameData(null, level.registryAccess(), level.fuelValues()));
+                    .map(level -> new GameData(null, level.registryAccess()));
         }
     }
 }

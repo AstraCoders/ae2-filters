@@ -13,9 +13,9 @@ import com.lucasmellof.ae2filters.client.widgets.SlotBackgrounds;
 import com.lucasmellof.ae2filters.client.widgets.ToolbarButton;
 import com.lucasmellof.ae2filters.item.AttributeFilterConfig;
 import com.lucasmellof.ae2filters.menu.AttributeCardMenu;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
@@ -203,7 +203,8 @@ public class AttributeCardScreen extends AEBaseScreen<AttributeCardMenu> {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (pattern.isFocused() && (event.key() == GLFW.GLFW_KEY_ENTER || event.key() == GLFW.GLFW_KEY_KP_ENTER)) {
+        if (pattern.isFocused() && (event.key() == InputConstants.KEY_RETURN
+                || event.key() == InputConstants.KEY_NUMPADENTER)) {
             PatternAttribute.parse(pattern.getValue()).ifPresent(this::addPattern);
             return true;
         }
@@ -226,11 +227,11 @@ public class AttributeCardScreen extends AEBaseScreen<AttributeCardMenu> {
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         var button = event.button();
         var row = rowAt(event.x(), event.y());
-        if (row == null || button != GLFW.GLFW_MOUSE_BUTTON_LEFT && button != GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+        if (row == null || button != InputConstants.MOUSE_BUTTON_LEFT && button != InputConstants.MOUSE_BUTTON_RIGHT) {
             return super.mouseClicked(event, doubleClick);
         }
 
-        var secondary = button == GLFW.GLFW_MOUSE_BUTTON_RIGHT;
+        var secondary = button == InputConstants.MOUSE_BUTTON_RIGHT;
         var rules = new ArrayList<>(menu.config.rules());
         if (row.isSuggestion()) {
             rules.add(secondary ? row.rule().invert() : row.rule());

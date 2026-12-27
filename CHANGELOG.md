@@ -1,3 +1,3 @@
 ## Changelog
 
-- update readme
+- update to 26.2

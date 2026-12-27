@@ -15,11 +15,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
-import com.lucasmellof.ae2filters.filter.GameData;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.level.block.ComposterBlock;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 import appeng.api.stacks.AEItemKey;
@@ -33,8 +31,8 @@ public enum ItemTrait implements FilterAttribute, StringRepresentable {
     EDIBLE(stack -> stack.has(DataComponents.FOOD)),
     EQUIPPABLE(ItemTrait::isEquippable),
     UNSTACKABLE(stack -> stack.getMaxStackSize() == 1),
-    FUEL(stack -> GameData.current().map(data -> stack.getBurnTime(null, data.fuelValues()) > 0).orElse(false)),
-    COMPOSTABLE(stack -> ComposterBlock.getValue(stack) > 0),
+    FUEL(stack -> stack.has(DataComponents.COOKING_FUEL)),
+    COMPOSTABLE(stack -> stack.has(DataComponents.COMPOSTABLE)),
     FLUID_CONTAINER(stack -> ItemAccess.forStack(stack.copy()).getCapability(Capabilities.Fluid.ITEM) != null),
     ENCHANTED(stack -> !EnchantmentHelper.getEnchantmentsForCrafting(stack).isEmpty()),
     MAX_ENCHANTED(ItemTrait::hasMaxedEnchantment),
