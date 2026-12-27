@@ -9,8 +9,8 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
-import appeng.util.Icon;
 import appeng.client.gui.style.Blitter;
 import appeng.client.gui.widgets.IconButton;
 
@@ -30,8 +30,8 @@ public class ToolbarButton extends IconButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractContents(graphics, mouseX, mouseY, partial);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
 
         var texture = Constants.id("textures/gui/" + state.get().icon() + ".png");
         var y = getY() + (isHovered() ? 2 : 1);
@@ -40,7 +40,7 @@ public class ToolbarButton extends IconButton {
 
     @Nullable
     @Override
-    protected Icon getIcon() {
+    protected Identifier getIcon() {
         return null;
     }
 

@@ -9,7 +9,6 @@ import com.lucasmellof.ae2filters.attribute.AttributeType;
 import com.lucasmellof.ae2filters.attribute.FilterAttribute;
 import com.lucasmellof.ae2filters.attribute.list.PatternAttribute;
 import com.lucasmellof.ae2filters.attribute.list.RecipeInputAttribute;
-import com.lucasmellof.ae2filters.client.widgets.SlotBackgrounds;
 import com.lucasmellof.ae2filters.client.widgets.ToolbarButton;
 import com.lucasmellof.ae2filters.item.AttributeFilterConfig;
 import com.lucasmellof.ae2filters.menu.AttributeCardMenu;
@@ -139,7 +138,6 @@ public class AttributeCardScreen extends AEBaseScreen<AttributeCardMenu> {
     @Override
     public void drawBG(GuiGraphicsExtractor graphics, int offsetX, int offsetY, int mouseX, int mouseY, float partialTicks) {
         super.drawBG(graphics, offsetX, offsetY, mouseX, mouseY, partialTicks);
-        SlotBackgrounds.draw(graphics, this);
 
         var left = offsetX + LIST_X;
         var top = offsetY + LIST_Y;
@@ -241,7 +239,7 @@ public class AttributeCardScreen extends AEBaseScreen<AttributeCardMenu> {
             rules.set(row.ruleIndex(), row.rule().invert());
         }
         menu.setRules(rules);
-        getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+        getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         return true;
     }
 }

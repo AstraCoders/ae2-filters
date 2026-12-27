@@ -51,11 +51,11 @@ public record ContainedFluidAttribute(Fluid fluid) implements FilterAttribute {
 
     @Override
     public boolean matches(AEKey key) {
-        return fluidsIn(key).anyMatch(fluid::isSame);
+        return fluidsIn(key).anyMatch(fluid::equals);
     }
 
     @Override
     public Component describe() {
-        return Constants.text("attribute.contained_fluid", fluid.getFluidType().getDescription());
+        return Constants.text("attribute.contained_fluid", FluidResource.of(fluid).getHoverName());
     }
 }

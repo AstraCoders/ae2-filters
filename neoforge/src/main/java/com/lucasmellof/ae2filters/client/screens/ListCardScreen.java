@@ -3,11 +3,9 @@ package com.lucasmellof.ae2filters.client.screens;
 import java.util.List;
 
 import com.lucasmellof.ae2filters.Constants;
-import com.lucasmellof.ae2filters.client.widgets.SlotBackgrounds;
 import com.lucasmellof.ae2filters.client.widgets.ToolbarButton;
 import com.lucasmellof.ae2filters.menu.ListCardMenu;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -34,11 +32,5 @@ public class ListCardScreen extends AEBaseScreen<ListCardMenu> {
 
     private static List<Component> tooltip(String key) {
         return List.of(Constants.text(key), Constants.text(key + ".hint"));
-    }
-
-    @Override
-    public void drawBG(GuiGraphicsExtractor graphics, int offsetX, int offsetY, int mouseX, int mouseY, float partialTicks) {
-        super.drawBG(graphics, offsetX, offsetY, mouseX, mouseY, partialTicks);
-        SlotBackgrounds.draw(graphics, this);
     }
 }
